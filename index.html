@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The PC Co. | Customized Builds</title>
+  <style>
+    :root {
+      --bg: #060816;
+      --panel: #10162a;
+      --panel-2: #171f35;
+      --text: #f5f7ff;
+      --muted: #90a0c0;
+      --accent: #00d9ff;
+      --accent-2: #ff3d81;
+      --success: #10b981;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, #122044 0%, var(--bg) 45%, #060816 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    header {
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6,8,22,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 1.2rem; color: var(--muted); transition: color 0.2s ease; }
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0,217,255,0.15), rgba(255,61,129,0.12));
+    }
+    .hero h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 1rem; }
+    .hero p { max-width: 700px; margin: 0 auto 1.5rem; color: var(--muted); font-size: 1.05rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,217,255,0.2);
+    }
+    .btn.secondary { background: transparent; border: 1px solid var(--border); box-shadow: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+    .section-title { text-align: center; margin-bottom: 2rem; font-size: 1.8rem; }
+    .card {
+      background: linear-gradient(145deg, rgba(16,22,42,0.95), rgba(23,31,53,0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr;
+      gap: 1.2rem;
+    }
+    .builder-panel, .summary-panel { padding: 1.2rem; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 0.4rem; color: var(--muted); font-weight: 600; }
+    select, input, textarea {
+      width: 100%;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d1326;
+      color: var(--text);
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
+    .price-box { margin-top: 1rem; padding: 1rem; border-radius: 14px; background: rgba(255,255,255,0.04); }
+    .price { font-size: 1.8rem; font-weight: 800; color: var(--success); }
+    .cart-list { list-style: none; padding: 0; margin-top: 0.6rem; display: grid; gap: 0.6rem; }
+    .cart-item { padding: 0.7rem 0.8rem; border-radius: 12px; background: rgba(255,255,255,0.05); color: var(--muted); }
+    .cart-item strong { color: var(--text); }
+    .subtotal { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-top: 0.8rem; }
+    .note { color: var(--muted); font-size: 0.95rem; margin-top: 0.7rem; }
+
+    .contact-card { max-width: 750px; margin: 0 auto; padding: 1.2rem; }
+    .email-box {
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: rgba(0,217,255,0.1);
+      border-radius: 12px;
+      margin: 1rem 0 1.2rem;
+      word-break: break-all;
+      color: #c8f7ff;
+    }
+    .status { margin-top: 0.8rem; color: var(--success); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .builder-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">The PC <span>Co.</span></div>
+    <nav>
+      <a href="#builder">Build</a>
+      <a href="#cart">Cart</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Customized PC Builds That Look Unreal</h1>
+    <p>Pick your dream parts, add them to your cart, and send your order request with your login details and contact info to our sales team.</p>
+    <a href="#builder" class="btn">Start Your Custom Build</a>
+  </section>
+
+  <section class="container" id="builder">
+    <h2 class="section-title">Design Your Beast</h2>
+    <div class="builder-grid">
+      <div class="card builder-panel">
+        <div class="field">
+          <label for="cpu">Processor</label>
+          <select id="cpu" onchange="updatePreview()">
+            <option value="14000" data-name="Intel Pentium Gold">Intel Pentium Gold - Budget Entry - ₹14,000</option>
+            <option value="18000" data-name="Intel Core i3 / Ryzen 3">Intel Core i3 / Ryzen 3 - Everyday Use - ₹18,000</option>
+            <option value="24000" data-name="Intel Core i5">Intel Core i5 - Balanced Value - ₹24,000</option>
+            <option value="29000" data-name="Ryzen 5">Ryzen 5 - Smooth Gaming - ₹29,000</option>
+            <option value="36000" data-name="Intel Core i7 / Ryzen 7">Intel Core i7 / Ryzen 7 - Strong Mid Tier - ₹36,000</option>
+            <option value="45000" data-name="Ryzen 7 7700">Ryzen 7 7700 - Excellent Multitasking - ₹45,000</option>
+            <option value="52000" data-name="Intel Core i7 14700">Intel Core i7 14700 - Pro Performance - ₹52,000</option>
+            <option value="62000" data-name="Ryzen 9 7900">Ryzen 9 7900 - Creator Level - ₹62,000</option>
+            <option value="76000" data-name="Intel Core i9">Intel Core i9 - Premium Power - ₹76,000</option>
+            <option value="86000" data-name="Intel Ultra 5">Intel Ultra 5 - Smart Efficiency - ₹86,000</option>
+            <option value="98000" data-name="Core Ultra / Ryzen Threadripper">Core Ultra / Ryzen Threadripper - Ultimate Beast - ₹98,000</option>
+            <option value="112000" data-name="Ryzen 9 7950X">Ryzen 9 7950X - Extreme Performance - ₹1,12,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cooler">CPU Cooler</label>
+          <select id="cooler" onchange="updatePreview()">
+            <option value="1800" data-name="Stock Cooler">Stock Cooler - Basic Cooling - ₹1,800</option>
+            <option value="3200" data-name="Air Cooler 120mm">Air Cooler 120mm - Standard Air - ₹3,200</option>
+            <option value="5500" data-name="Air Cooler 240mm">Air Cooler 240mm - Better Cooling - ₹5,500</option>
+            <option value="9000" data-name="Liquid Cooler 240mm">Liquid Cooler 240mm - Premium Cooling - ₹9,000</option>
+            <option value="14000" data-name="Liquid Cooler 360mm">Liquid Cooler 360mm - Extreme Cooling - ₹14,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="motherboard">Motherboard</label>
+          <select id="motherboard" onchange="updatePreview()">
+            <option value="8000" data-name="Basic Motherboard">Basic Motherboard - Budget Board - ₹8,000</option>
+            <option value="12000" data-name="Mid Range Motherboard">Mid Range Motherboard - Balanced Board - ₹12,000</option>
+            <option value="18000" data-name="Gaming Motherboard">Gaming Motherboard - Advanced Features - ₹18,000</option>
+            <option value="26000" data-name="Premium Motherboard">Premium Motherboard - High-End Board - ₹26,000</option>
+            <option value="36000" data-name="Flagship Motherboard">Flagship Motherboard - Ultimate Board - ₹36,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="gpu">Graphics Card</label>
+          <select id="gpu" onchange="updatePreview()">
+            <option value="16000" data-name="GTX 1650">GTX 1650 - Basic Gaming - ₹16,000</option>
+            <option value="22000" data-name="RTX 3050">RTX 3050 - Budget Graphics - ₹22,000</option>
+            <option value="28000" data-name="RTX 3060">RTX 3060 - Entry Level Gaming - ₹28,000</option>
+            <option value="34000" data-name="RTX 4060">RTX 4060 - Great Value - ₹34,000</option>
+            <option value="42000" data-name="RTX 4070">RTX 4070 - High Performance - ₹42,000</option>
+            <option value="52000" data-name="RTX 4070 Super">RTX 4070 Super - Serious Gaming - ₹52,000</option>
+            <option value="68000" data-name="RTX 4080">RTX 4080 - Premium Choice - ₹68,000</option>
+            <option value="89000" data-name="RTX 4080 Super">RTX 4080 Super - Ultra Power - ₹89,000</option>
+            <option value="104000" data-name="RTX 4070 Ti">RTX 4070 Ti - Premium Gaming - ₹1,04,000</option>
+            <option value="118000" data-name="RTX 4090">RTX 4090 - Flagship - ₹1,18,000</option>
+            <option value="150000" data-name="RTX 5090">RTX 5090 - Monster Build - ₹1,50,000</option>
+            <option value="168000" data-name="RX 7900 XTX">RX 7900 XTX - Monster GPU - ₹1,68,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ram">Memory</label>
+          <select id="ram" onchange="updatePreview()">
+            <option value="4000" data-name="8GB DDR4">8GB DDR4 - Starter Memory - ₹4,000</option>
+            <option value="6500" data-name="8GB DDR5">8GB DDR5 - Budget Upgrade - ₹6,500</option>
+            <option value="9000" data-name="16GB DDR4">16GB DDR4 - Everyday Use - ₹9,000</option>
+            <option value="12000" data-name="16GB DDR5">16GB DDR5 - Smooth Multitask - ₹12,000</option>
+            <option value="15000" data-name="32GB DDR4">32GB DDR4 - Better Productivity - ₹15,000</option>
+            <option value="19000" data-name="32GB DDR5">32GB DDR5 - Fast Editing - ₹19,000</option>
+            <option value="24000" data-name="64GB DDR5">64GB DDR5 - Pro Workstation - ₹24,000</option>
+            <option value="28000" data-name="24GB DDR5">24GB DDR5 - Balanced Creator Setup - ₹28,000</option>
+            <option value="31000" data-name="96GB DDR5">96GB DDR5 - Heavy Workload - ₹31,000</option>
+            <option value="38000" data-name="128GB DDR5">128GB DDR5 - Extreme Setup - ₹38,000</option>
+            <option value="46000" data-name="192GB DDR5">192GB DDR5 - Ultra Pro Build - ₹46,000</option>
+            <option value="52000" data-name="48GB DDR5">48GB DDR5 - Advanced Editing Build - ₹52,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="storage">Storage</label>
+          <select id="storage" onchange="updatePreview()">
+            <option value="3000" data-name="256GB SATA SSD">256GB SATA SSD - Small Budget - ₹3,000</option>
+            <option value="4500" data-name="500GB NVMe SSD">500GB NVMe SSD - Budget Storage - ₹4,500</option>
+            <option value="6500" data-name="1TB NVMe SSD">1TB NVMe SSD - Standard Speed - ₹6,500</option>
+            <option value="9000" data-name="2TB NVMe SSD">2TB NVMe SSD - Larger Library - ₹9,000</option>
+            <option value="14000" data-name="2TB Gen4 SSD">2TB Gen4 SSD - Faster Load Times - ₹14,000</option>
+            <option value="18000" data-name="4TB NVMe SSD">4TB NVMe SSD - Massive Storage - ₹18,000</option>
+            <option value="25000" data-name="4TB Gen4 SSD">4TB Gen4 SSD - Creator Storage - ₹25,000</option>
+            <option value="32000" data-name="8TB NVMe SSD">8TB NVMe SSD - Extreme Capacity - ₹32,000</option>
+            <option value="42000" data-name="10TB NAS SSD">10TB NAS SSD - Server Style - ₹42,000</option>
+            <option value="56000" data-name="16TB Enterprise SSD">16TB Enterprise SSD - Ultimate Storage - ₹56,000</option>
+            <option value="68000" data-name="6TB NVMe SSD">6TB NVMe SSD - Massive Creator Drive - ₹68,000</option>
+            <option value="82000" data-name="12TB Enterprise SSD">12TB Enterprise SSD - Pro-Level Capacity - ₹82,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="case">Case / Style</label>
+          <select id="case" onchange="updatePreview()">
+            <option value="3500" data-name="Basic Mesh Case">Basic Mesh Case - Budget Option - ₹3,500</option>
+            <option value="5000" data-name="Stealth Black Case">Stealth Black Case - Minimalist - ₹5,000</option>
+            <option value="6500" data-name="RGB Mid Tower">RGB Mid Tower - Gamer Style - ₹6,500</option>
+            <option value="8500" data-name="Tempered Glass Case">Tempered Glass Case - Showcase Build - ₹8,500</option>
+            <option value="11000" data-name="ARGB White Case">ARGB White Case - Premium Glow - ₹11,000</option>
+            <option value="14000" data-name="Panoramic RGB Case">Panoramic RGB Case - Dream Build - ₹14,000</option>
+            <option value="18000" data-name="Liquid Cooled Tower">Liquid Cooled Tower - Elite Style - ₹18,000</option>
+            <option value="23000" data-name="Aluminum Designer Case">Aluminum Designer Case - Luxury Look - ₹23,000</option>
+            <option value="29000" data-name="Dual Chamber RGB Case">Dual Chamber RGB Case - Pro Showcase - ₹29,000</option>
+            <option value="36000" data-name="Signature Custom Case">Signature Custom Case - Ultimate Style - ₹36,000</option>
+            <option value="42000" data-name="Compact ITX Case">Compact ITX Case - Minimal Desk Build - ₹42,000</option>
+            <option value="48000" data-name="WSL Black Edition Case">WSL Black Edition Case - Premium Showcase - ₹48,000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="psu">PSU / Power Supply</label>
+          <select id="psu" onchange="updatePreview()">
+            <option value="3000" data-name="400W PSU">400W PSU - Budget Power - ₹3,000</option>
+            <option value="4500" data-name="500W PSU">500W PSU - Standard Power - ₹4,500</option>
+            <option value="6500" data-name="650W PSU">650W PSU - Reliable Mid Tier - ₹6,500</option>
+            <option value="9000" data-name="750W PSU">750W PSU - Great Efficiency - ₹9,000</option>
+            <option value="12000" data-name="850W PSU">850W PSU - Premium Power - ₹12,000</option>
+            <option value="16000" data-name="1000W PSU">1000W PSU - High-End Power - ₹16,000</option>
+          </select>
+        </div>
+
+        <button class="btn" onclick="addToCart()">Add This Build To Cart</button>
+      </div>
+
+      <div class="card summary-panel" id="cart">
+        <h3>Live Build Preview</h3>
+        <div class="price-box">
+          <p class="note">Base build + selected upgrades</p>
+          <div class="price" id="preview-price">₹0</div>
+          <div id="spec-list" class="note"></div>
+        </div>
+
+        <h3 style="margin-top: 1rem;">Your Cart</h3>
+        <ul id="cart-list" class="cart-list"></ul>
+        <div class="subtotal" id="subtotal">Subtotal: ₹0</div>
+        <p class="note">A hidden 10% margin is applied on the order, but it is not shown to your customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="contact">
+    <h2 class="section-title">Send Your Order Request</h2>
+    <div class="card contact-card">
+      <p class="note">Share your login details and contact info. Your request will be sent to our sales team at:</p>
+      <div class="email-box">arihant.123456789.aru@gmail.com</div>
+
+      <form id="order-form" onsubmit="submitOrder(event)">
+        <div class="field">
+          <label>Your Full Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+
+        <div class="field">
+          <label>Login Email</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required />
+        </div>
+
+        <div class="field">
+          <label>Login Password</label>
+          <input type="password" id="loginPassword" placeholder="Create a secure password" required />
+        </div>
+
+        <div class="field">
+          <label>Contact Email or Mobile</label>
+          <input type="text" id="contactInfo" placeholder="Email or phone number" required />
+        </div>
+
+        <div class="field">
+          <label>Special Notes</label>
+          <textarea id="notes" rows="4" placeholder="Tell us your favorite colors, lighting style, gaming focus, or any other custom ideas."></textarea>
+        </div>
+
+        <button class="btn" type="submit">Send Request</button>
+        <div id="status" class="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const profitRate = 0.10;
+    let cart = [];
+
+    function formatCurrency(value) {
+      return `₹${value.toLocaleString('en-IN')}`;
+    }
+
+    function getSelectedValues() {
+      const cpu = document.getElementById('cpu');
+      const gpu = document.getElementById('gpu');
+      const ram = document.getElementById('ram');
+      const storage = document.getElementById('storage');
+      const pcCase = document.getElementById('case');
+      const cooler = document.getElementById('cooler');
+      const motherboard = document.getElementById('motherboard');
+      const psu = document.getElementById('psu');
+
+      return {
+        cpu,
+        gpu,
+        ram,
+        storage,
+        pcCase,
+        cooler,
+        motherboard,
+        psu
+      };
+    }
+
+    function updatePreview() {
+      const { cpu, gpu, ram, storage, pcCase, cooler, motherboard, psu } = getSelectedValues();
+      const baseCost = 18000;
+      const total = baseCost + Number(cpu.value) + Number(gpu.value) + Number(ram.value) + Number(storage.value) + Number(pcCase.value) + Number(cooler.value) + Number(motherboard.value) + Number(psu.value);
+
+      document.getElementById('preview-price').textContent = formatCurrency(total);
+      document.getElementById('spec-list').innerHTML = `
+        <p>• CPU: ${cpu.options[cpu.selectedIndex].getAttribute('data-name')}</p>
+        <p>• GPU: ${gpu.options[gpu.selectedIndex].getAttribute('data-name')}</p>
+        <p>• CPU Cooler: ${cooler.options[cooler.selectedIndex].getAttribute('data-name')}</p>
+        <p>• Motherboard: ${motherboard.options[motherboard.selectedIndex].getAttribute('data-name')}</p>
+        <p>• RAM: ${ram.options[ram.selectedIndex].getAttribute('data-name')}</p>
+        <p>• Storage: ${storage.options[storage.selectedIndex].getAttribute('data-name')}</p>
+        <p>• GPU: ${gpu.options[gpu.selectedIndex].getAttribute('data-name')}</p>
+        <p>• Case: ${pcCase.options[pcCase.selectedIndex].getAttribute('data-name')}</p>
+        <p>• PSU: ${psu.options[psu.selectedIndex].getAttribute('data-name')}</p>
+      `;
+    }
+
+    function addToCart() {
+      const { cpu, gpu, ram, storage, pcCase, cooler, motherboard, psu } = getSelectedValues();
+      const baseCost = 18000;
+      const buildTotal = baseCost + Number(cpu.value) + Number(gpu.value) + Number(ram.value) + Number(storage.value) + Number(pcCase.value) + Number(cooler.value) + Number(motherboard.value) + Number(psu.value);
+      const finalPrice = Math.round(buildTotal * (1 + profitRate));
+
+      const item = {
+        label: `${cpu.options[cpu.selectedIndex].getAttribute('data-name')} + ${gpu.options[gpu.selectedIndex].getAttribute('data-name')}`,
+        price: finalPrice
+      };
+
+      cart.push(item);
+      renderCart();
+      document.getElementById('status').textContent = 'Build added to cart successfully.';
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cart-list');
+      const subtotal = document.getElementById('subtotal');
+
+      if (cart.length === 0) {
+        cartList.innerHTML = '<li class="cart-item">Your cart is empty. Add a custom build to begin.</li>';
+        subtotal.textContent = 'Subtotal: ₹0';
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartList.innerHTML = cart.map((item, index) => `
+        <li class="cart-item">
+          <strong>${index + 1}. ${item.label}</strong><br />
+          ${formatCurrency(item.price)}
+        </li>
+      `).join('');
+      subtotal.textContent = `Subtotal: ${formatCurrency(total)}`;
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+
+      if (cart.length === 0) {
+        document.getElementById('status').textContent = 'Please add at least one build to the cart before sending your request.';
+        return;
+      }
+
+      const name = document.getElementById('name').value;
+      const loginEmail = document.getElementById('loginEmail').value;
+      const loginPassword = document.getElementById('loginPassword').value;
+      const contactInfo = document.getElementById('contactInfo').value;
+      const notes = document.getElementById('notes').value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+
+      const body = [
+        `Customer Name: ${name}`,
+        `Login Email: ${loginEmail}`,
+        `Login Password: ${loginPassword}`,
+        `Contact Email or Mobile: ${contactInfo}`,
+        `Notes: ${notes || 'No extra notes'}`,
+        '',
+        'Selected Builds:',
+        ...cart.map((item, index) => `${index + 1}. ${item.label} - ${formatCurrency(item.price)}`),
+        '',
+        `Subtotal: ${formatCurrency(subtotal)}`
+      ].join('\n');
+
+      const mailtoLink = `mailto:arihant.123456789.aru@gmail.com?subject=${encodeURIComponent('Custom PC Order Request')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+      document.getElementById('status').textContent = 'Opening your email app with the order details.';
+    }
+
+    window.onload = () => {
+      updatePreview();
+      renderCart();
+    };
+  </script>
+</body>
+</html>
